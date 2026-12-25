@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ClipCut · Video stüdyosu</title><meta name="theme-color" content="#090A0F">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/CLIPCUTLOGO-96.png?v=1.3.4"><link rel="stylesheet" href="/static/style.css?v=1.3.4">
+  <link rel="stylesheet" href="/static/upgrade.css?v=1.3.4">
+  <link rel="preload" href="/static/landscape.webp?v=1.3.4" as="image">
+  <script defer src="/static/scene.js?v=1.3.4"></script><script defer src="/static/media.js?v=1.3.4"></script><script defer src="/static/preview.js?v=1.3.4"></script><script defer src="/static/progress.js?v=1.3.4"></script><script defer src="/static/direct.js?v=1.3.4"></script><script defer src="/static/studio.js?v=1.3.4"></script>
+  <script defer src="/static/request.js?v=1.3.4"></script>
+  <script defer src="/static/account.js?v=1.3.4"></script>
+  <script defer src="/static/usage.js?v=1.3.4"></script><script defer src="/static/policies.js?v=1.3.4"></script>
+  <link rel="stylesheet" href="/static/account.css?v=1.3.4">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><img src="/static/CLIPCUTLOGO-96.png?v=1.3.4" width="40" height="40" alt="">ClipCut</div>
+  <nav>
+    <div class="membership">
+      <button class="usage" hidden id="upgradeButton" aria-haspopup="dialog" aria-controls="upgrade" title="Pro planlarını incele">
+        <span id="freeBadge">Kalan Ücretsiz Hak: <strong id="remaining" aria-live="polite">3/3</strong></span>
+        <span id="proBadge" hidden><i data-icon="crown"></i>PRO Aktif</span>
+      </button>
+      <button id="proCta" aria-haspopup="dialog" aria-controls="upgrade"><i data-icon="crown"></i>Pro'ya Yükselt</button>
+    </div>
+    <div class="accountLinks">
+      <button id="signIn" data-view="login">Giriş Yap</button><button id="signUp" data-view="register">Kayıt Ol</button>
+      <div id="profile" hidden>
+        <button id="profileName" aria-haspopup="true"></button>
+        <div id="profileMenu" hidden>
+          <button data-view="password">Hesabım</button><button id="profilePro">Pro'ya Yükselt</button>
+          <a id="adminLink" href="/nyn" hidden>Admin Paneli</a><button id="signOut">Çıkış Yap</button>
+        </div>
+      </div>
+    </div>
+    <button id="help"><i data-icon="help"></i>Nasıl kullanılır?</button>
+  </nav>
+</div></header>
+<div id="adsConsent" class="wrap" hidden><span>Google reklamları çerez kullanabilir. Bu sayfada reklamlar yüklensin mi?</span><button id="allowAds">İzin ver</button><button id="skipAds">Hayır</button></div>
+<aside class="wrap banner" aria-label="Üst reklam alanı">
+  <ins id="banner-top" class="adsbygoogle" data-ad-client="" data-ad-slot="" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+</aside>
+<main class="wrap">
+  <section class="card source" aria-label="Kaynak video">
+    <div class="tabs">
+      <div id="platforms" role="group" aria-label="Video platformu">
+        <button aria-pressed="true" data-name="YouTube"><svg viewBox="0 0 24 24"><rect x="0" y="3.8" width="24" height="16.4" rx="5" fill="#ff263e"/><path d="m10 8 6.5 4-6.5 4z" fill="white"/></svg>YouTube</button>
+        <button aria-pressed="false" data-name="Kick"><svg viewBox="0 0 24 24"><path fill="#53fc18" d="M2 2h7v7h3V6h3V2h7v7h-3v3h-3v1h3v3h3v6h-7v-3h-3v-3H9v6H2Z"/></svg>Kick</button>
+        <button aria-pressed="false" data-name="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#ffce55"/><stop offset=".45" stop-color="#ff376b"/><stop offset="1" stop-color="#9b51ff"/></linearGradient></defs><g stroke="url(#ig)" stroke-width="2.5" fill="none"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.45" fill="#fc4285"/></svg>Instagram</button>
+        <button aria-pressed="false" data-name="TikTok"><svg fill="#25f4ee" viewBox="0 0 24 24"><path id="note" style="fill:inherit" d="M13 2h3.5c.4 3.1 2.1 4.7 5.1 5v3.6A10 10 0 0 1 16.5 9v7a6.6 6.6 0 1 1-7.4-6.6v3.8a2.95 2.95 0 1 0 3.9 2.7Z" transform="translate(-1 -1)"/><use href="#note" x="2" y="2" style="fill:#fe2c55"/><use href="#note" x="1" y="1" style="fill:white"/></svg>TikTok</button>
+        <button type="button" aria-pressed="false" data-name="Twitch"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#a970ff" d="M4 1h19v13l-6 6h-5l-4 4v-4H1V6Z"/><path fill="#100e18" d="M5 3h16v10l-4 4h-5l-3 3v-3H5Z"/><path fill="white" d="M10 6h2v6h-2zm6 0h2v6h-2z"/></svg>Twitch</button>
+        <button type="button" aria-pressed="false" data-name="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#2585ff"/><path fill="white" d="M13.8 23.35v-8.1h2.73l.48-3.25H13.8V9.9c0-.95.45-1.8 1.9-1.8h1.46V5.32a18 18 0 0 0-2.62-.22c-2.75 0-4.55 1.66-4.55 4.64V12H7v3.25h2.99v8.07a11.6 11.6 0 0 0 3.81.03Z"/></svg>Facebook</button>
+        <button type="button" aria-pressed="false" data-name="Pinterest"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#ef1742"/><path fill="white" d="M8 22.7c-.18-1.25-.13-2.61.18-3.91l1.42-6.01s-.39-.8-.39-1.97c0-1.85 1.07-3.22 2.4-3.22 1.13 0 1.68.85 1.68 1.87 0 1.14-.72 2.83-1.1 4.4-.31 1.32.66 2.39 1.95 2.39 2.34 0 4.04-2.49 4.04-6.07 0-3.17-2.28-5.39-5.56-5.39-3.79 0-6.01 2.84-6.01 5.78 0 1.14.43 2.35.99 3.01.11.13.13.25.1.4l-.37 1.49c-.06.25-.2.3-.46.18-1.73-.8-2.81-3.33-2.81-5.36 0-4.36 3.17-7.63 8.58-7.63 4.5 0 8 3.2 8 7.49 0 4.47-2.82 8.06-6.45 8.06-1.28 0-2.49-.66-2.91-1.47l-.8 3.06a13 13 0 0 1-1.66 3.24Z"/></svg>Pinterest</button>
+      </div>
+      <button id="import"><i data-icon="upload"></i><span>Dosya aç</span></button><input type="file" id="file" hidden accept="video/*,.mkv,.webm,.mov">
+    </div>
+    <form id="linkForm" novalidate>
+      <div class="url"><i data-icon="link"></i><input type="url" id="url" aria-label="Video bağlantısı" autocomplete="off" required placeholder="YouTube bağlantısını yapıştırın"><button type="button" id="paste"><i data-icon="paste"></i>Yapıştır</button></div>
+      <button class="primary" id="load">Videoyu yükle<i data-icon="arrow"></i></button>
+    </form>
+  </section>
+  <div class="studio">
+    <section class="card viewer" aria-label="Önizleme ve zaman çizelgesi">
+      <div id="stage">
+        <canvas id="art" width="1920" height="1080"></canvas>
+        <video id="movie" playsinline preload="auto" hidden></video>
+        <img id="poster" alt="" hidden>
+        <div id="remote" hidden></div>
+        <div id="crop" hidden></div>
+        <div id="label"><i data-icon="film"></i><span>Örnek klip</span></div>
+        <button id="center" aria-label="Önizlemeyi oynat"><i data-icon="play"></i></button>
+      </div>
+      <div class="controls">
+        <button id="play" aria-label="Oynat veya duraklat"><i data-icon="play"></i></button>
+        <button id="mute" aria-label="Önizleme sesini kapat"><i data-icon="volume"></i></button>
+        <div class="time"><span id="now">00:00:05</span> <em>/</em> <span id="total">00:00:30</span></div>
+        <button id="speed" title="Oynatma hızı">1×</button>
+        <button id="full" aria-label="Tam ekran"><i data-icon="expand"></i></button>
+      </div>
+      <div class="timeline">
+        <div id="ticks"></div>
+        <div id="strip">
+          <div id="rail" aria-hidden="true"></div>
+          <div id="selection">
+            <button id="left" class="handle" aria-label="Başlangıç zamanını ayarla"></button>
+            <button id="right" class="handle" aria-label="Bitiş zamanını ayarla"></button>
+          </div>
+          <div id="head" role="slider" tabindex="0" aria-label="Oynatma konumu" aria-valuemin="0"></div>
+        </div>
+      </div>
+    </section>
+    <section class="card settings">
+      <div class="row heading"><h1><i data-icon="settings"></i>Klip ayarları</h1><button id="reset"><i data-icon="reset"></i>Sıfırla</button></div>
+      <div class="fields">
+        <div class="times">
+          <label>Başlangıç<span><input id="start" value="00:00:05" inputmode="numeric" aria-label="Başlangıç"></span></label>
+          <label>Bitiş<span><input id="end" value="00:00:25" inputmode="numeric" aria-label="Bitiş"></span></label>
+        </div>
+        <div class="duration"><i data-icon="clock"></i>Süre <output id="duration">00:00:20</output></div>
+        <span id="durationHint" role="status" hidden>Video süresini almak için önizlemeyi oynatın.</span>
+        <fieldset><legend>En boy oranı</legend>
+          <div id="ratios">
+            <button aria-pressed="true"><b></b>16:9</button><button aria-pressed="false"><b></b>9:16</button>
+            <button aria-pressed="false"><b></b>1:1</button><button aria-pressed="false"><b></b>4:5</button>
+          </div>
+        </fieldset>
+        <label>Çözünürlük<span class="quality"><i data-icon="monitor"></i><select id="quality" aria-label="Çözünürlük"></select><i data-icon="down"></i></span></label>
+        <label>Format<span class="quality"><i data-icon="film"></i><select id="format" aria-label="Format">
+          <option value="mp4" selected>MP4 · Video + Ses</option>
+          <option value="mp3">MP3 · Sadece Ses (320 kbps)</option>
+          <option value="m4a">M4A · Orijinal Ses</option>
+          <option value="webm">WEBM · Video + Ses</option>
+        </select><i data-icon="down"></i></span></label>
+      </div>
+      <div class="exportArea"><button type="button" id="export" class="primary"><i data-icon="download"></i>Kes / İndir</button>
+        <small id="usageNote" hidden>Günlük haklarınız bitti. Türkiye saatiyle 00.00’da yenilenir.</small>
+      </div>
+    </section>
+  </div>
+</main>
+<aside class="wrap banner" aria-label="Alt reklam alanı">
+  <ins id="banner-bottom" class="adsbygoogle" data-ad-client="" data-ad-slot="" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+</aside>
+<footer>
+  <div class="wrap footerInner">
+    <span class="footerBrand"><img src="/static/CLIPCUTLOGO-96.png?v=1.3.4" alt="">ClipCut</span>
+    <nav aria-label="Yasal bilgiler" id="policies">
+      <a href="#telif" aria-haspopup="dialog">DMCA / Telif Hakkı Politikası</a>
+      <a href="#kosullar" aria-haspopup="dialog">Kullanım Koşulları</a>
+      <a href="#gizlilik" aria-haspopup="dialog">Gizlilik Politikası</a>
+      <a href="#iade" aria-haspopup="dialog">İade Politikası</a>
+    </nav>
+  </div>
+</footer>
+<dialog id="modal"><div class="dialogBody" id="modalContent"></div></dialog>
+<dialog id="auth" aria-labelledby="authTitle">
+  <button id="authClose" aria-label="Kapat">×</button>
+  <div class="eyebrow">CLIPCUT &nbsp; / &nbsp; HESAP</div>
+  <h2 id="authTitle"></h2><p id="authInfo"></p>
+  <form id="credentials" method="post">
+    <label data-modes="login">Kullanıcı adı veya e-posta<input name="login" autocomplete="username" required></label>
+    <label data-modes="register">Ad soyad<input name="full_name" maxlength="90" autocomplete="name" required></label>
+    <label data-modes="register">Kullanıcı adı<input name="username" autocomplete="username" maxlength="32" required></label>
+    <label data-modes="register forgot">E-posta<input name="email" type="email" autocomplete="email" required></label>
+    <label data-modes="login password">Şifre<input name="password" type="password" autocomplete="current-password" required></label>
+    <label data-modes="register password">Yeni şifre<input name="new_password" type="password" minlength="10" maxlength="256" placeholder="En az 10 karakter" autocomplete="new-password" required></label>
+    <button class="primary" id="authSubmit"></button>
+  </form>
+  <p id="authMessage" role="status"></p>
+  <div class="switch"><button data-modes="login" data-view="forgot">Şifremi Unuttum</button>
+    <button data-modes="register forgot" data-view="login">Giriş Yap</button><button data-modes="login" data-view="register">Kayıt Ol</button></div>
+</dialog>
+<dialog id="policy" aria-labelledby="policyTitle">
+  <div class="policyHead">
+    <div><span>ClipCut · 22 Aralık 2026</span><h2 id="policyTitle" tabindex="-1" autofocus></h2></div>
+    <button id="policyClose" aria-label="Pencereyi kapat"><i data-icon="clear"></i></button>
+  </div>
+  <div id="policyText" role="region" aria-labelledby="policyTitle" tabindex="0"></div>
+</dialog>
+<dialog id="upgrade" aria-labelledby="upgradeTitle" aria-describedby="upgradeIntro">
+  <div class="upgradeHead">
+    <div class="upgradeHeading">
+      <h2 id="upgradeTitle" tabindex="-1" autofocus>ClipCut <em>Pro</em><span id="upgradeAction">’ya geçin</span></h2>
+      <p id="upgradeIntro"></p>
+    </div>
+    <button id="upgradeClose" aria-label="Pro penceresini kapat"><i data-icon="clear"></i></button>
+  </div>
+  <div class="upgradeBody">
+    <div id="readyClip" hidden><strong>Klibiniz hazır</strong></div>
+    <div id="offers">
+      <div class="plans">
+        <section class="plan">
+          <h3><i data-icon="clock"></i>24 Saatlik Geçiş</h3>
+          <div class="price">$2.99</div>
+          <ul><li>24 Saat Sınırsız Kesim</li><li>4K Kalite</li><li>Reklamsız Deneyim</li><li>Tüm Platformlar</li></ul>
+          <button data-plan="day">24 saatlik geçişi seç</button>
+        </section>
+        <section class="plan">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m3 0h2"/></svg>Pro Aylık</h3>
+          <div class="price">$6.99<span>/ay</span></div>
+          <ul><li>Sınırsız Kesim</li><li>4K Kalite</li><li>Reklamsız Deneyim</li><li>Tüm Platformlar</li></ul>
+          <button data-plan="monthly">Aylık planı seç</button>
+        </section>
+        <section class="plan annual">
+          <span class="bestValue">En İyi Değer</span>
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l5 4 5-7 5 7 5-4-2 12H4zM4 21h16"/></svg>Pro Yıllık</h3>
+          <div class="price">$49.99<span>/yıl</span></div>
+          <ul><li>Sınırsız Kesim</li><li>4K Kalite</li><li>Reklamsız Deneyim</li><li>Tüm Platformlar</li><li>Aylık plana göre %40 tasarruf</li></ul>
+          <button class="primary" data-plan="yearly">Yıllık planı seç<i data-icon="arrow"></i></button>
+        </section>
+      </div>
+      <p id="checkoutStatus" role="status"></p>
+      <form id="promoForm" novalidate>
+        <label for="promoCode">Promosyon</label>
+        <div class="promoEntry">
+          <input id="promoCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="Promosyon" aria-describedby="promoError">
+          <button type="submit">Uygula</button>
+        </div>
+        <div id="unlock" role="status" hidden><b>✓</b> Pro erişimi açıldı</div>
+        <p id="promoError" role="alert"></p>
+      </form>
+    </div>
+    <div id="proActive" hidden>
+      <p id="proDetails"></p>
+      <button id="proDone" class="primary">Stüdyoya dön</button>
+      <button id="disablePro" hidden></button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" role="alert" hidden></div>
+
+<!-- Set the verified operator, postal address, privacy and copyright contacts here before publication. -->
+<template id="legalContact">
+  <p class="contact"><strong>İşletmeci ve veri sorumlusu</strong><br>
+    Bu ClipCut kurulumunu size sunan kişi veya kuruluş, hizmetin işletmecisidir.
+    Bu sürümde herkese açık bir iletişim adresi belirtilmemiştir. Başvurularınızı bu kurulumu size sağlayan kişi veya kuruluşa iletin.</p>
+</template>
+
+<template id="text-telif">
+  <p>ClipCut, hak sahibi olduğunuz veya kullanma izniniz bulunan videoları düzenlemenize yardımcı olur. Bir videonun herkese açık olması, onu indirmenize, değiştirmenize veya yeniden yayımlamanıza tek başına izin vermez.</p>
+  <h3>İhlali nereye bildirebilirsiniz?</h3>
+  <p>ClipCut, oluşturulan klipleri herkese açık bir arşivde yayımlamaz. Başka bir platformdaki videonun kaldırılması için o platformun telif hakkı kanalını kullanın. ClipCut üzerinden erişilen bir materyal veya ClipCut sayfasında yer alan bir içerik hakkında bildirimde bulunmak için işletmeciye başvurun.</p>
+  <h3>Telif hakkı ihlali bildirimi</h3>
+  <p>Hak sahibi veya yetkili temsilcisiyseniz başvurunuza şu bilgileri ekleyin. ABD Dijital Binyıl Telif Hakkı Yasası (DMCA) kapsamındaki bildirimlerde bu bilgiler özellikle önemlidir.</p>
+  <ul>
+    <li>Adınız, posta adresiniz, telefon numaranız, e-posta adresiniz ve fiziksel veya elektronik imzanız.</li>
+    <li>Korunan eserin tanımı, mümkünse özgün bağlantısı ve birden çok eser söz konusuysa bunları temsil eden bir liste.</li>
+    <li>İhlal iddiasına konu olan içeriğin tam bağlantısı ve içeriği bulmayı kolaylaştıracak zaman aralığı veya diğer bilgiler.</li>
+    <li>Kullanıma hak sahibinin, temsilcisinin veya kanunun izin vermediğine iyi niyetle inandığınızı belirten beyanınız.</li>
+    <li>Bilgilerin doğru olduğunu ve yalan beyanın hukuki sonuçlarını kabul ederek ilgili münhasır hakkın sahibi veya onun adına hareket etmeye yetkili kişi olduğunuzu bildiren beyanınız.</li>
+  </ul>
+  <h3>İnceleme ve karşı bildirim</h3>
+  <p>İşletmeci bildirimi gecikmeden inceler, gerekirse ek bilgi ister ve denetimindeki içeriği kaldırabilir veya erişimi kısıtlayabilir. Ulaşılabilen ilgili kullanıcıya alınan önlem bildirilir. Tekrarlanan ihlallerde hizmete erişim sonlandırılabilir.</p>
+  <p>İçeriğinizin yanlışlıkla kaldırıldığını düşünüyorsanız imzalı bir karşı bildirim iletebilirsiniz. Adınızı, adresinizi, telefonunuzu, kaldırılan içeriği ve önceki konumunu belirtin. Yalan beyanın hukuki sonuçlarını kabul ederek işlemin hata veya yanlış tanımlamadan kaynaklandığına iyi niyetle inandığınızı açıklayın.</p>
+  <p>DMCA uygulanıyorsa adresinizin bulunduğu bölgedeki ABD federal bölge mahkemesinin, ABD dışında yaşıyorsanız hizmet sağlayıcının bulunduğu yetkili federal bölge mahkemesinin yargı yetkisini ve bildirim sahibinden veya temsilcisinden gelecek tebligatı kabul ettiğinizi de belirtin.</p>
+  <p>Geçerli karşı bildirimin bir örneği başvuru sahibine iletilir. DMCA kapsamındaki süreçte mahkemeye başvurulduğuna dair gerekli bildirim alınmazsa erişim, karşı bildirimin alınmasından itibaren 10 ila 14 iş günü içinde yeniden sağlanır. Bilerek yanlış beyanda bulunmak tazminat sorumluluğu doğurabilir.</p>
+  <p>Ayrıntılar için <a href="https://www.copyright.gov/512/" target="_blank" rel="noopener noreferrer">ABD Telif Hakları Ofisinin DMCA rehberini</a> inceleyebilirsiniz. Geçerli yerel mevzuattan doğan haklarınız saklıdır.</p>
+</template>
+
+<template id="text-kosullar">
+  <p>ClipCut ile cihazınızdaki bir videoyu veya desteklenen bir platformdaki izinli içeriği seçebilir, zaman aralığını ve görüntü oranını düzenleyebilir, sonucu MP4, MP3, M4A veya WEBM olarak kaydedebilirsiniz. Hizmeti kullanmadan önce bu koşulları okuyun. Koşulları kabul etmiyorsanız işlemi başlatmayın.</p>
+  <h3>İçerik üzerindeki haklarınız</h3>
+  <p>Kaynak videonun, müziğin ve görüntülerin kullanımı için gerekli hak veya izinlere sahip olmalısınız. Görüntüdeki kişilerin özel hayatına ve kişisel verilerine saygı gösterin. ClipCut, içeriğinizin mülkiyetini devralmaz. İşletmeciye yalnızca istediğiniz işlemi gerçekleştirmek için gereken ölçüde geçici işleme izni verirsiniz.</p>
+  <h3>Platform kuralları ve güvenli kullanım</h3>
+  <p>YouTube, Kick, Instagram, TikTok, Twitch, Facebook ve Pinterest bağımsız hizmetlerdir. İlgili platformun koşullarına uyun. Platformun izin vermediği indirmeler için ClipCut kullanmayın. Erişim kısıtlamalarını veya dijital hak korumasını aşmaya çalışmayın. Özel erişim belirteçleri içeren bağlantıları paylaşmayın.</p>
+  <p>Hizmeti hukuka aykırı içerik üretmek, başkalarını yanıltmak, sistemlere zarar vermek veya otomatik isteklerle hizmeti aksatmak için kullanamazsınız. İşletmeci kötüye kullanımı önlemek veya yasal yükümlülüklerini yerine getirmek için erişimi sınırlayabilir.</p>
+  <h3>Ücretsiz kullanım</h3>
+  <p>Dışa aktarmak için giriş gerekir. Başarılı işlemler günlük haktan düşer. Haklar Türkiye saatiyle gece yarısı yenilenir. Önizleme ve iptal edilen işlemler ücretsizdir.</p>
+  <h3>Pro planları ve test erişimi</h3>
+  <p>Plan seçimi ödeme başlatmaz. Promosyon hesabınıza tanımlanır. Pro süresince kesimler sınırsızdır.</p>
+  <h3>Sonuç ve erişilebilirlik</h3>
+  <p>Kaynak platformdaki değişiklikler, tarayıcı desteği, bağlantı ve cihaz belleği işlemi etkileyebilir. Her bağlantının çalışacağı veya her çözünürlüğün bulunacağı garanti edilmez. Sekmeyi kapatmadan önce çıktıyı kaydedip kontrol edin ve özgün dosyanızı koruyun. Kanunen sınırlandırılamayan sorumluluklar ve tüketici haklarınız saklıdır.</p>
+  <h3>Güncellemeler</h3>
+  <p>Koşullar değiştiğinde yeni metin ve tarihi burada yayımlanır. Önemli değişiklikler yürürlüğe girmeden önce duyurulur. Ücretsiz kullanımdan dolayı size sonradan ücret çıkarılmaz.</p>
+</template>
+
+<template id="text-gizlilik">
+  <p>Bu politika, ClipCut kullanırken hangi bilgilerin cihazınızda kaldığını, hangilerinin sunucuya iletildiğini ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) ile ilgili yerel mevzuat kapsamında haklarınızı nasıl kullanabileceğinizi açıklar.</p>
+  <h3>Videonuz nerede işlenir?</h3>
+  <ul>
+    <li><strong>Dosya açtığınızda</strong> dosyanız tarayıcınızda işlenir. ClipCut yerel videonuzu veya hazırlanan dosyayı sunucuya yüklemez.</li>
+    <li><strong>Bağlantı kullandığınızda</strong> sunucuya video adresi ve platform adı gönderilir. Seçilen bölümü almak için başlangıç, bitiş ve çözünürlük bilgileri de iletilir. Bu bilgiler olmadan ilgili bağlantıdan klip hazırlanamaz.</li>
+    <li><strong>Sunucuda</strong> kaynak bilgileri ve geçici bağlantılar alınır. Tarayıcı mümkünse medyayı doğrudan kaynaktan alır. Doğrudan aktarım kullanılamazsa sunucu seçilen bölümü aktarır. Geçici dosyalar aktarım tamamlandığında, bağlantı kapandığında veya işlem hata verdiğinde temizlenir. Video adresi, başlık, süre, küçük resim adresi ve çözünürlük bilgileri bir saat boyunca bellekten yeniden kullanılabilir. Süresi dolan kayıtlar yeniden sorgulandığında veya önbellekte yer açıldığında silinir.</li>
+  </ul>
+  <h3>Hesap ve oturum</h3>
+  <p>Sunucuda kullanıcı adınız, ad soyadınız, e-postanız, şifre özetiniz, oturum ve sıfırlama kayıtlarınız, planınız, promosyon kullanımı ve işlem geçmişiniz saklanır. Başarılı kesimlerde platform, seçilen çözünürlük, format, süre ve işlem zamanı kaydedilir. Bu istatistiklere video adresi ve dosya adı eklenmez. Oturum için zorunlu bir çerez kullanılır. Şifre yenileme bağlantısı e-postayla veya test ortamında sunucu konsoluyla iletilir.</p>
+
+
+  <h3>Bağlantı verileri ve üçüncü taraflar</h3>
+  <p>Web sunucusu ve barındırma sağlayıcısı, istekleri yanıtlamak için IP adresi, istek zamanı ve tarayıcı bilgileri gibi teknik verileri alabilir. Sorun giderme kayıtlarında video bağlantıları, geçici kaynak adresleri ve hata ayrıntıları yer alabilir. Özel veya parola içeren bağlantıları kullanmayın.</p>
+  <p>Tarayıcınız gerektiğinde oynatma ve video işleme yazılımını almak için <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener noreferrer">jsDelivr</a> ağına ve önizleme görselleri için kaynak platformun sunucularına bağlanır. Bu sağlayıcılar IP adresinizi ve tarayıcınızın ilettiği teknik bilgileri alabilir. Bağlantı ile yapılan işlemlerde kaynak platforma ve varsa ağ aracısına video isteği iletilir.</p>
+  <p>Bir bağlantının önizlemesini başlattığınızda tarayıcınız videoyu doğrudan kaynak platformdan oynatır. YouTube ve TikTok’un gömülü oynatıcıları, platformun kendi gizlilik politikasına ve tercihlerinize göre çerez veya benzer teknolojiler kullanabilir. Önizleme sırasında ClipCut sunucusuna kesim isteği gönderilmez.</p>
+  <h3>Amaçlar, hukuki dayanaklar ve saklama</h3>
+  <p>GDPR uygulandığında, istediğiniz video işlemini gerçekleştirmek için gerekli bilgiler hizmet sözleşmesinin ifasına dayanılarak işlenir (madde 6/1-b). Hizmetin güvenliğini ve sürekliliğini sağlama, sorunları giderme ve kötüye kullanımı önleme amaçlarıyla, haklarınızın ağır basmadığı durumlarda meşru menfaate dayanılır (madde 6/1-f). Yasal yükümlülükler için gerekli işlemler madde 6/1-c, rıza gerektiren isteğe bağlı işlemler madde 6/1-a kapsamındadır.</p>
+  <p>İletişime geçerseniz başvurunuz ve iletişim bilgileriniz talebinizi incelemek, yanıtlamak ve yasal yükümlülükleri yerine getirmek için kullanılır. Teknik kayıtlar ilgili sorunun veya güvenlik olayının incelenmesi için gereken süreyle, başvuru kayıtları ise talep sonuçlanana ve varsa ilgili yasal saklama veya hak arama süresi dolana kadar tutulur. Gerekli olduğunda bilgiler yetkili makamlara ve hukuki başvurunun ilgili taraflarına açıklanabilir.</p>
+  <h3>Yurt dışına aktarım</h3>
+  <p>Barındırma, içerik dağıtımı ve kaynak platform hizmetleri başka ülkelerde çalışabilir. GDPR kapsamındaki Avrupa Ekonomik Alanı dışına aktarımlarda, ilgili ülke için yeterlilik kararı veya standart sözleşme hükümleri gibi geçerli bir aktarım dayanağı gerekir. Kullandığınız kurulumun hizmet sağlayıcıları, aktarım ülkeleri ve uygulanan güvencelerin bir örneği için veri sorumlusuna başvurabilirsiniz.</p>
+  <h3>Google AdSense ve reklam çerezleri</h3>
+  <p>Reklam alanları varsayılan olarak kapalıdır. Yönetici etkinleştirdiyse ücretsiz kullanıcılar reklam yüklenmesini seçebilir. Pro hesaplarda reklam gösterilmez.</p>
+  <p>AdSense etkinleştirilirse Google ve diğer reklam sağlayıcıları, ClipCut’a ve başka sitelere önceki ziyaretlerinizden yararlanarak reklam göstermek için çerezler ve benzer tanımlayıcılar kullanabilir. Bu teknolojiler Google ve iş ortaklarının reklamları kişiselleştirmesine, gösterim sıklığını sınırlamasına, performansı ölçmesine ve geçersiz trafiği tespit etmesine yardımcı olabilir. Kişiselleştirilmemiş reklamlar da bazı amaçlarla çerez kullanabilir.</p>
+  <p>Reklamları yüklemek isteğe bağlıdır. Seçiminiz yalnızca açık sayfa için geçerlidir. Sayfayı yenileyerek seçiminizi sıfırlayabilirsiniz.</p>
+  <p><a href="https://myadcenter.google.com/?hl=tr" target="_blank" rel="noopener noreferrer">Google Reklam Merkezim</a> üzerinden kişiselleştirilmiş reklamları kapatabilirsiniz. Ayrıca <a href="https://policies.google.com/technologies/partner-sites?hl=tr" target="_blank" rel="noopener noreferrer">Google’ın iş ortağı sitelerindeki veri kullanımını</a> ve <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">diğer reklam sağlayıcılarının tercih araçlarını</a> inceleyebilirsiniz. Bu ayarlar siteye özgü rıza tercihinden bağımsızdır.</p>
+  <h3>Başvuru ve şikâyet haklarınız</h3>
+  <p>Uygulanabilir koşullar altında verilerinize erişebilir, düzeltilmesini, silinmesini, işlenmesinin kısıtlanmasını veya başka bir sağlayıcıya aktarılmasını isteyebilir, işlenmesine itiraz edebilirsiniz. Rızanızı dilediğiniz zaman geri çekebilirsiniz. Bu işlem daha önce rızaya dayalı olarak yapılan işlemlerin hukuka uygunluğunu etkilemez. Günlük sayaç sizinle ilgili hukuki sonuç doğuran otomatik bir karar vermez.</p>
+  <p>Talebinizi ve size nasıl ulaşılacağını veri sorumlusuna bildirin. Gerektiğinde kimliğinizi doğrulamak için sınırlı ek bilgi istenebilir. GDPR kapsamında talepler kural olarak bir ay içinde yanıtlanır. Karmaşık veya çok sayıda talep nedeniyle süre uzatılırsa ilk ay içinde gerekçesi bildirilir. Yetkili veri koruma makamına şikâyet ve yargı yoluna başvuru hakkınız vardır.</p>
+  <p>Türkiye’de 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uygulanıyorsa 11. maddede belirtilen haklarınız için veri sorumlusuna başvurabilirsiniz. Başvurular en geç otuz gün içinde sonuçlandırılır. Kanundaki koşullarla Kişisel Verileri Koruma Kuruluna şikâyette bulunabilirsiniz.</p>
+</template>
+
+<template id="text-iade">
+  <p><strong>ClipCut bu sürümde tamamen ücretsizdir.</strong> Üyelik ücreti, abonelik veya otomatik yenileme yoktur. Kart ya da banka bilgileri istenmez. İşletmeci ödeme almadığı için bu hizmet kapsamında iade edilecek bir bedel bulunmaz.</p>
+  <p>Pro penceresinde gördüğünüz fiyatlar bilgilendirme amaçlıdır. Plan düğmeleri ve test kodları herhangi bir tahsilat ya da ödeme yükümlülüğü oluşturmaz.</p>
+  <h3>İşlem tamamlanmadıysa</h3>
+  <p>Dışa aktarmak için giriş gerekir. Başarılı işlemler günlük haktan düşer. Haklar Türkiye saatiyle gece yarısı yenilenir. Önizleme ve iptal edilen işlemler ücretsizdir.</p>
+  <h3>Tanımadığınız bir tahsilat görürseniz</h3>
+  <p>Ekstrenizde ClipCut adıyla bir işlem görürseniz işlem açıklamasını kontrol edin ve gecikmeden bankanıza veya ödeme sağlayıcınıza başvurun. İşletmeciye bildirimde bulunurken işlem tarihi, tutarı ve satıcı adı yeterlidir. Kart numaranızı, güvenlik kodunuzu, parolanızı veya tek kullanımlık doğrulama kodunuzu paylaşmayın.</p>
+  <h3>Üçüncü taraflar ve yasal haklarınız</h3>
+  <p>İnternet sağlayıcınızın veri ücretleri ve bağımsız hizmetlerden yaptığınız satın almalar ilgili sağlayıcının koşullarına tabidir. Bu politika, uygulanabilir mevzuattan doğan cayma, itiraz veya iade haklarınızı sınırlandırmaz.</p>
+</template>
+</body></html>
+

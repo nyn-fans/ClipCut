@@ -1,0 +1,48 @@
+.console .shell{width:min(1320px,94%)}
+.console h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px}
+.console .heading{margin-bottom:20px}
+.console #sync{display:inline-flex;gap:9px;align-items:center;font-variant-numeric:tabular-nums}
+#sync:before{content:"";width:7px;height:7px;background:#37ead6;box-shadow:0 0 12px #00e5ff;border-radius:50%}
+.console .kpis{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.console article{padding:19px 15px;background:linear-gradient(155deg,#141e2b,#0d121a);border-radius:15px;display:flex;flex-direction:column}
+.console article:nth-child(2),.console article:nth-child(5){background:linear-gradient(135deg,#12343c,#0b1c27);border-color:#1e5158}
+.console article:before{margin-bottom:14px;height:2px}
+.console article span{font-size:13px;font-weight:500;line-height:1.4;flex:1}
+.console article strong{font-variant-numeric:tabular-nums;font-size:clamp(24px,2.5vw,35px);overflow-wrap:anywhere}
+.console .box{background:linear-gradient(145deg,#101823,#0e131c 75%);min-width:0}
+.console .line h2{margin:0}
+.console .charts p,.console .caption{font-size:12px;color:#8d9fb3;margin:7px 0 22px}
+.console .caption{margin:14px 0 22px}
+.console .bars{display:grid;gap:16px}
+.console #formats{gap:0;align-content:space-around;min-height:203px}
+.metric{display:grid;align-items:center;grid-template-columns:76px minmax(32px,1fr) minmax(35px,auto) 52px;gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
+.metric b{font-weight:550;color:#deebf8}
+.metric span,.metric em{text-align:right;font-style:normal}
+.metric em,.console .muted{color:#92a9c0}
+.track{height:7px;background:#202d3c;border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#06b6d4,#41f7e1);border-radius:9px}
+#formats i{background:linear-gradient(90deg,#3776c7,#52d9ff)}
+#formats .track{height:10px}
+.console .scroll{scrollbar-width:thin;scrollbar-color:#34495f transparent}
+.console td .edit{color:#6ae8fa;background:#0b2b36;border-color:#165366}
+.console .danger{background:#271820;border-color:#482730;color:#ff9aab}
+.console .danger:hover{background:#501e2a;border-color:#8b3b49;color:#ffcfda}
+.console .scroll td .sub{max-width:290px;white-space:normal;overflow-wrap:anywhere}
+.console #query{max-width:440px;margin-bottom:12px}
+.console tbody tr:hover{background:#1c2f3c55}
+.console dialog{width:min(630px,94vw);max-height:92dvh;overflow:auto;border:1px solid #2b4656;border-radius:20px;background:radial-gradient(ellipse at top right,#123846,transparent 46%),#101722;color:#eef7ff;box-shadow:0 30px 90px #000b;padding:26px}
+.console dialog::backdrop{background:#03060bcc;backdrop-filter:blur(6px)}
+.console dialog h2{margin:13px 0 20px;font-size:23px;letter-spacing:-.65px;overflow-wrap:anywhere}
+.console dialog form{gap:14px}
+.console dialog p{margin:0;line-height:1.55;font-size:13px}
+.console dialog .error:empty{display:none}
+.console dialog .foot{justify-content:flex-end;border-top:1px solid #253141;padding-top:17px}
+.console dialog .foot button{min-width:112px;padding:12px}
+.console dialog :disabled,.console dialog input:read-only:not([type=datetime-local]){opacity:.65}
+.console dialog input[type=datetime-local]{font-size:13px;padding-inline:9px}
+.console #confirmDialog{max-width:430px}
+.console #confirmDialog h2{margin-bottom:10px}
+.console button:focus-visible{outline:2px solid #44e2fa;outline-offset:3px}
+@media(max-width:1150px){.console .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.console .kpis article:last-child{grid-column:span 2}}
+@media(max-width:760px){.console .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.console .heading .tools{gap:6px}.console .heading button{font-size:12px;padding:10px}.console article{padding:14px}.console dialog{padding:18px}.console .metric{gap:7px;grid-template-columns:67px minmax(23px,1fr) minmax(20px,auto) 45px;font-size:12px}.console #formats{min-height:145px}.console .charts h2{font-size:16px}.console .line .tag{font-size:11px}.console .heading h1{margin:8px 0}.console .box{padding:15px}.console dialog .grid{gap:11px}.console dialog .foot{position:sticky;bottom:-18px;background:#101722;padding-block:12px}.console dialog input,.console dialog select{height:40px}}
+

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipCut · {{ 'Yeni Şifre Belirle' if mode=='reset' else 'Yönetim' }}</title>
+<link rel="icon" href="/static/CLIPCUTLOGO-96.png">
+<link rel="stylesheet" href="/static/account.css?v=1.3.4">
+<script defer src="/static/request.js?v=1.3.4"></script>
+  <script defer src="/static/panel.js?v=1.3.4"></script>
+{% if mode=="admin" %}<link rel="stylesheet" href="/static/dashboard.css?v=1.3.4">{% endif %}
+</head><body class="console" data-mode="{{mode}}">
+{% macro logo() %}<a class="brand" href="/"><img src="/static/CLIPCUTLOGO-96.png" alt="">ClipCut <small>{{ 'HESAP' if mode=='reset' else 'YÖNETİM' }}</small></a>{% endmacro %}
+{% if mode!='admin' %}
+<main class="center"><section class="box">{{logo()}}
+{% if mode=='login' %}
+<h1>Yönetici girişi</h1><p>Yönetim paneline erişmek için yetkili hesabınızla giriş yapın.</p>
+<form id="enter" method="post">
+<label>Kullanıcı adı veya e-posta<input name="login" autocomplete="username" required></label>
+<label>Şifre<input name="password" type="password" autocomplete="current-password" required></label>
+<label id="setup" hidden>Yeni yönetici şifresi<input name="new_password" disabled type="password" minlength="10" autocomplete="new-password" placeholder="En az 10 karakter" required></label>
+<button class="accent">Giriş Yap</button></form>
+{% else %}
+<h1>Yeni Şifre Belirle</h1><p>Hesabınız için en az 10 karakterli bir şifre seçin.</p>
+<form id="enter" method="post">
+<label>Yeni şifre<input name="password" type="password" autocomplete="new-password" required minlength="10"></label>
+<label>Şifreyi tekrarlayın<input name="repeat" type="password" autocomplete="new-password" required minlength="10"></label>
+<button class="accent">Şifreyi güncelle</button></form>
+{% endif %}
+<div class="notice" role="status"></div><a href="/">← Stüdyoya dön</a>
+</section></main>
+{% else %}
+<main class="shell">
+<div class="line">{{logo()}}<div class="tools"><a href="/" class="btn">Stüdyo ↗</a><button id="exit">Çıkış Yap</button></div></div>
+<nav>{% for key,label in [('overview','Genel bakış'),('members','Kullanıcılar'),('promos','Promosyonlar'),('prefs','Site ayarları')] %}<button data-tab="{{key}}">{{label}}</button>{% endfor %}</nav>
+<div class="notice" role="status"></div>
+<section id="overview">
+<div class="line heading"><div><small id="sync">VERİLER ALINIYOR</small><h1>Stüdyo özeti</h1></div>
+<div class="tools"><button id="refresh">↻ &nbsp; Yenile</button><button data-go="members">Üyeleri yönet</button><button class="accent" id="quickPromo">＋ Yeni kod</button></div></div>
+<div class="kpis">{% for label in ['Toplam Üye','Aktif Pro Üye','Ücretsiz Üye','Bugün Kayıt Olanlar','Toplam Kesilen Video','Bugün Kesilen Video','Aktif Promosyon Kodu'] %}<article><span>{{label}}</span><strong>—</strong></article>{% endfor %}</div>
+<div class="grid charts">
+{% for key,label,info in [('platforms','Platform dağılımı','Yalnızca bağlantı ile yapılan kesimler'),('formats','Format dağılımı','Yerel dosya ve örnek kesimler dahil')] %}
+<div class="box"><div class="line"><h2>{{label}}</h2><span class="tag" id="{{key}}Count"></span></div>
+<p>{{info}}</p><div class="bars" id="{{key}}"></div></div>
+{% endfor %}</div>
+<p class="caption">Grafikler ayrıntılı kayıt başladıktan sonraki başarılı işlemleri gösterir. Günlük veriler Türkiye saatine göredir.</p>
+<div class="box"><div class="line"><h2>Son kesimler</h2><small>SON 15</small></div><div class="scroll" id="clips"></div></div>
+<div class="grid spaced"><div class="box"><div class="line"><h2>Yeni üyeler</h2><button data-go="members">Tüm üyeler →</button></div><div class="scroll" id="joined"></div></div>
+<div class="box"><h2>Son kullanıcı hareketleri</h2><div class="scroll" id="events"></div></div></div>
+</section>
+<section id="members" hidden><h1>Kullanıcılar</h1><div class="box">
+<div class="line"><input type="search" aria-label="Kullanıcı ara" id="query" placeholder="Kullanıcı adı, e-posta veya ad soyad ara"></div>
+<div class="scroll" id="people"></div><div class="line spaced"><button id="prev">← Önceki</button><span id="page"></span><button id="next">Sonraki →</button></div>
+</div></section>
+<section id="promos" hidden><div class="line heading"><h1>Promosyon Kodları</h1><button class="accent" id="newPromo">＋ Kod oluştur</button></div>
+<div class="box"><div class="scroll" id="codes"></div></div></section>
+{% macro planOptions() %}<option value="pass_24h">24 Saatlik Geçiş</option><option value="pro_monthly">Pro Aylık</option><option value="pro_yearly">Pro Yıllık</option>{% endmacro %}
+{% macro actions() %}<p role="alert" class="error"></p><div class="tools foot"><button type="button" data-close>Vazgeç</button><button type="submit" class="accent">Kaydet</button></div>{% endmacro %}
+<dialog id="codeDialog" aria-labelledby="codeTitle"><div class="line"><small>PROMOSYON</small><button data-close aria-label="Kapat">×</button></div>
+<h2 id="codeTitle">Kod oluştur</h2>
+<form id="promo" method="post"><div class="grid">
+<label>Promosyon kodu<input name="code" maxlength="64" pattern="[A-Za-z0-9_\-]{3,64}" required autocomplete="off"></label>
+<label>Plan<select name="plan_type">{{planOptions()}}</select></label>
+<label>Kullanım sınırı<input name="max_uses" type="number" min="1" max="1000000" required value="1"></label>
+<label>Son kullanım · TSİ<input name="expires_at" type="datetime-local" step="1"></label></div>
+<p>Tarih boşsa kod süresizdir. Değişiklikler daha önce kazanılan üyelikleri etkilemez.</p>{{actions()}}</form></dialog>
+<dialog id="userDialog" aria-labelledby="userTitle"><div class="line"><small>ÜYE YÖNETİMİ</small><button data-close aria-label="Kapat">×</button></div>
+<h2 id="userTitle">Kullanıcıyı düzenle</h2><form id="editUser" method="post" autocomplete="off"><div class="grid">
+<label>Kullanıcı adı<input name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]{3,32}"></label>
+<label>Ad soyad<input name="full_name" required maxlength="90"></label>
+<label>E-posta<input type="email" name="email" required maxlength="254"></label>
+<label>Yeni şifre<input type="password" name="new_password" minlength="10" maxlength="256" placeholder="Boşsa değişmez" autocomplete="new-password"></label>
+<label>Paket / Plan<select name="plan"><option value="free">Ücretsiz</option>{{planOptions()}}</select></label>
+<label>Plan bitişi · TSİ<input name="plan_expires_at" type="datetime-local" step="1"></label>
+<label>Kalan ücretsiz hak<input type="number" name="free_trims_remaining" min="0" max="1000000" required></label>
+<label>Rol<select name="role"><option value="user">Kullanıcı</option><option value="admin">Admin</option></select></label>
+<label>Hesap durumu<select name="is_banned"><option value="0">Aktif</option><option value="1">Yasaklı</option></select></label></div>
+<p id="userHint"></p>{{actions()}}</form></dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><small>KALICI İŞLEM</small><h2 id="confirmTitle">Silmeyi onayla</h2>
+<p id="confirmText"></p><form method="dialog"><div class="tools foot"><button value="no" autofocus>Vazgeç</button><button class="danger" value="yes">Kalıcı olarak sil</button></div></form></dialog>
+<section id="prefs" hidden><h1>Site ayarları</h1>
+<form id="options" method="post"><div class="grid">
+<div class="box"><h2>E-posta teslimi</h2>
+<label>Genel Site Adresi (Public URL)<input name="public_url" type="url" maxlength="300" placeholder="https://ornek.com" aria-describedby="urlHint"></label>
+<p id="urlHint">İsteğe bağlı. Şifre sıfırlama bağlantıları için sitenizin adresini girin (ör. http://203.0.113.10:9000). Boş bırakırsanız isteğin geldiği adres kullanılır.</p>
+<label>E-Posta Gönderim Yöntemi<select name="email_method">
+<option value="brevo">Brevo HTTP API (Port 443)</option><option value="smtp">SMTP</option></select></label>
+<label class="spaced">Gönderen adı<input name="sender_name" maxlength="90" required></label>
+<div id="brevoFields">
+<label class="spaced">Gönderen adresi<input name="brevo_from" type="email" maxlength="254" required></label>
+<label class="spaced">Brevo API Anahtarı<input name="brevo_api_key" type="password" autocomplete="new-password" maxlength="512" aria-describedby="brevoNote"></label>
+<p id="brevoNote" role="status"></p>
+<label class="check"><input type="checkbox" name="clear_brevo">Kayıtlı API anahtarını sil</label>
+</div>
+<div id="smtpFields" class="spaced" hidden><div class="grid">
+<label>Sunucu<input name="smtp_host" placeholder="smtp.example.com"></label>
+<label>Port<input type="number" name="smtp_port" min="1" max="65535" required></label>
+<label>Kullanıcı<input name="smtp_user" autocomplete="off"></label>
+<label>Şifre<input name="smtp_pass" type="password" autocomplete="new-password"></label>
+<label>Gönderen adresi<input type="email" name="smtp_from"></label>
+<label class="check"><input type="checkbox" name="clear_pass">Kayıtlı şifreyi sil</label></div>
+<p>465 için TLS, diğer portlar için STARTTLS kullanılır. Sunucu veya kullanıcı değişirse şifreyi tekrar girin.</p>
+</div></div>
+<div class="box"><h2>Google AdSense</h2><div class="grid">
+<label>Yayıncı kimliği<input name="ad_client" placeholder="ca-pub-…"></label>
+<label>Üst reklam birimi<input name="ad_top" inputmode="numeric"></label>
+<label>Alt reklam birimi<input name="ad_bottom" inputmode="numeric"></label></div>
+<p>Reklam kodundaki data-ad-client ve data-ad-slot değerlerini girin. Boş birimler kapalı kalır.</p>
+<h2 class="spaced">Ücretsiz plan</h2><label>Günlük kesim hakkı<input name="free_trims_default" type="number" min="0" max="1000000" required></label>
+<p>Yeni hesaplarda hemen, mevcut hesaplarda sonraki gün uygulanır.</p></div>
+</div><button class="accent">Ayarları kaydet</button></form>
+<div class="box spaced"><h2>Kaydedilen bağlantıyı test et</h2><form class="tools" method="post" id="mail"><input type="email" name="to" required aria-label="Alıcı" placeholder="Alıcı e-posta adresi"><button>Test Maili Gönder</button></form></div>
+</section></main>
+{% endif %}</body></html>

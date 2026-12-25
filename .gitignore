@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.runtime/
+*.pyc
+
+clipcut.db*

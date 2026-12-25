@@ -1,0 +1,77 @@
+[hidden]{display:none!important}
+.accountLinks,.switch{display:flex;align-items:center;gap:13px}
+.accountLinks button,.switch button{color:#d7e9ef;white-space:nowrap;font-weight:600}
+#signUp,#profileName{border:1px solid #26515e;background:#102029;border-radius:24px;padding:9px 14px;color:#65ebff}
+#profile{position:relative}
+#profileName{display:block;overflow:hidden;max-width:155px;text-overflow:ellipsis}
+#profileName:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5ff;margin:0 8px 2px 0}
+#profileName:after{content:"⌄";margin-left:9px}
+#profileMenu{position:absolute;right:0;top:calc(100% + 10px);background:#121720;border:1px solid #303946;border-radius:15px;z-index:90;box-shadow:0 18px 54px #0009;width:184px;padding:7px}
+#profileMenu>*{display:block;text-align:left;padding:12px;width:100%;border-radius:8px;text-decoration:none;color:#d9e8ef}
+#profileMenu>*:hover{background:#1b2834;color:#56ebff}
+#profileMenu #signOut{color:#ff9f9f}
+#auth{padding:30px;background:radial-gradient(ellipse at top right,#09343e,transparent 45%),#10141d;text-align:left}
+#authClose{position:absolute;top:14px;right:18px;font-size:24px;color:#acbcc8}
+#auth h2,.console h1{font-size:28px;letter-spacing:-1px;margin:13px 0}
+#auth p,.console p{color:#a7b4c7;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+.eyebrow,.console small{font-size:11px;letter-spacing:2px;font-weight:700;color:#50e9fb}
+#credentials,.console form{display:grid;gap:16px;margin:20px 0 0}
+#auth label,.console label{display:grid;gap:7px;font:500 13px system-ui;color:#bfccdb;min-width:0}
+#auth input,.console input,.console select{display:block;width:100%;border:1px solid #303945;background:#0b0f16;border-radius:10px;height:44px;padding:0 13px;color:white;text-align:left;font:15px system-ui;outline:none;min-width:0}
+#auth input:focus,.console :is(input,select):focus{border-color:#00d4ee;box-shadow:0 0 0 3px #00d4ee18}
+#authMessage,.console .notice{color:#72e8f6}
+.switch{justify-content:space-between;margin-top:19px;font-size:13px}
+.switch button{color:#6adfee}
+@media(max-width:970px){
+.nav{display:grid;height:auto;grid-template-columns:auto 1fr;padding-block:12px;gap:9px}
+.nav nav{display:contents}
+.accountLinks{grid-row:1;grid-column:2;justify-self:end}
+.membership{grid-row:2;grid-column:1/-1;justify-content:space-between;flex-wrap:wrap}
+.nav #help{grid-row:2;grid-column:2;justify-self:end}
+.nav:has(#profile:not([hidden])) #help{grid-row:3;grid-column:1/-1;justify-self:center}
+}
+@media(max-width:480px){.accountLinks{gap:8px}#signUp,#profileName{padding:8px 10px}.nav .brand{font-size:18px;gap:4px}.nav .brand img{width:30px;height:30px}.nav #help{font-size:11px}#auth{padding:24px}}
+.console{margin:0;background:radial-gradient(ellipse at 80% 0%,#0b2833 0,transparent 38%),#080b11;color:#eff5fc;min-height:100vh;font:14px system-ui,sans-serif;color-scheme:dark}
+.console *{box-sizing:border-box}
+.console a{color:#81e8f5;text-decoration:none}
+.console button,.console .btn{border:1px solid #2b3748;border-radius:9px;cursor:pointer;color:#d9e8f3;background:#171f2b;padding:10px 14px;font:600 13px system-ui;white-space:nowrap}
+.console button:hover,.console button.active{background:#10333c;border-color:#126474;color:#61edff}
+.console button:disabled{opacity:.45;cursor:default}
+.console .accent{background:linear-gradient(110deg,#52f7e1,#00d9ff);color:#041519;border:0;padding:13px}
+.console .shell{width:min(1220px,94%);margin:auto;padding:25px 0 55px}
+.console .center{min-height:100vh;display:grid;place-items:center;padding:20px}
+.console .box,.console article{background:linear-gradient(130deg,#141b26,#0e121b);border:1px solid #222d3a;border-radius:19px;padding:24px;box-shadow:0 14px 50px #0002;min-width:0}
+.console .center .box{width:min(426px,100%);padding:32px}
+.console .brand,.console .line,.console nav,.console .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.console .line{justify-content:space-between}
+.console .brand{color:white;font-size:22px;letter-spacing:-.9px;font-weight:750}
+.console .brand img{width:36px}
+.console .brand small{border-left:1px solid #364351;padding-left:12px;margin-left:5px}
+.console nav{border-block:1px solid #1e2b38;margin:22px 0 34px;padding:12px 0;gap:6px}
+.console nav button{background:none;border-color:transparent}
+.console h2{font-size:18px;margin:0 0 15px}
+.console .grid,.console .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.console .kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0}
+.console article{background:linear-gradient(140deg,#111822 55%,#0c2831)}
+.console article span{display:block;font-size:13px;color:#a8bdcd}
+.console article strong{display:block;font-size:34px;letter-spacing:-1px;margin-top:14px}
+.console article:before{content:"";display:block;border-radius:6px;width:25px;height:3px;background:#2fe4f6;margin-bottom:20px}
+.console .scroll{overflow:auto}
+.console table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.console td,.console th{border-bottom:1px solid #222b37;padding:14px 9px;font-size:13px}
+.console td button{padding:7px 10px;margin-right:5px}
+.console th,.console .sub{color:#91a4ba;font-weight:500;font-size:12px}
+.console .sub{display:block;margin-top:4px}
+.console .tag{color:#53eadb;background:#0d312f;padding:5px 9px;border-radius:7px;font-size:12px}
+.console .danger,.console .error{color:#ff989e}
+.console .notice{min-height:18px;margin:12px 0;font-size:14px}
+.console .shell .notice:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#162331;border:1px solid #334659;padding:14px 20px;border-radius:12px;z-index:2}
+.console .tools input{max-width:330px}
+.console #options{margin-top:0}
+.console .check{display:flex;align-items:center}
+.console .check input{height:17px;width:17px}
+.console .spaced{margin-top:22px}
+@media(max-width:760px){.console .grid{grid-template-columns:1fr}.console .kpis{grid-template-columns:1fr 1fr;gap:10px}.console .box,.console article{padding:16px}.console nav button{flex:1}.console .center .box{padding:23px}.console article strong{font-size:28px}}
+
+#adsConsent{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;padding:14px;font-size:13px;color:#c3cfe0}
+#adsConsent button{color:#54e7fa;border:1px solid #23616b;padding:8px 12px;border-radius:9px}
